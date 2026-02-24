@@ -1,0 +1,254 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 20rpx;
+  padding-bottom: 180rpx;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400rpx;
+  color: #999;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 40rpx;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.empty-tip {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.contact-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  border: 2rpx solid transparent;
+  transition: all 0.3s ease;
+}
+
+.contact-card.expiring {
+  border-color: #faad14;
+  background-color: #fffbe6;
+}
+
+.contact-card.expired {
+  border-color: #ff4d4f;
+  background-color: #fff2f0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.card-image {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-right: 20rpx;
+  background-color: #f0f0f0;
+}
+
+.card-image image {
+  width: 100%;
+  height: 100%;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.card-status {
+  display: flex;
+}
+
+.status-badge {
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-badge.active {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.status-badge.expiring {
+  background-color: #fffbe6;
+  color: #faad14;
+}
+
+.status-badge.expired {
+  background-color: #fff2f0;
+  color: #ff4d4f;
+}
+
+.status-badge.unopened {
+  background-color: #f5f5f5;
+  color: #8c8c8c;
+}
+
+.card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.remaining-info {
+  display: flex;
+  align-items: baseline;
+}
+
+.remaining-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-right: 8rpx;
+}
+
+.remaining-days {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.remaining-unit {
+  font-size: 28rpx;
+  color: #666;
+  margin-left: 4rpx;
+}
+
+.expiry-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background-color: #f0f0f0;
+  border-radius: 4rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-fill.active {
+  background-color: #52c41a;
+}
+
+.progress-fill.expiring {
+  background-color: #faad14;
+}
+
+.progress-fill.expired {
+  background-color: #ff4d4f;
+}
+
+.progress-fill.unopened {
+  background-color: #d9d9d9;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.action-btn {
+  flex: 1;
+  height: 64rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+.open-btn {
+  background-color: #333;
+  color: #fff;
+}
+
+.discard-btn {
+  background-color: #ff4d4f;
+  color: #fff;
+}
+
+.detail-btn {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.add-btn {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 40rpx;
+  background-color: #333;
+  color: #fff;
+  padding: 24rpx 48rpx;
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.2);
+}
+
+.add-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.add-text {
+  font-size: 32rpx;
+}

@@ -1,0 +1,64 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{isEmpty}}" class="empty">
+    <view class="empty-icon">👁️</view>
+    <text class="empty-text">还没有美瞳记录</text>
+    <text class="empty-tip">点击下方按钮添加你的第一副美瞳吧</text>
+  </view>
+
+  <view wx:else class="contact-list">
+    <view 
+      class="contact-card {{item.statusInfo.cardClass}}" 
+      wx:for="{{contacts}}" 
+      wx:key="_id"
+      data-id="{{item._id}}"
+      bindtap="onCardTap"
+    >
+      <view class="card-header">
+        <view class="card-image">
+          <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" />
+          <view wx:else class="image-placeholder">👁️</view>
+        </view>
+        <view class="card-info">
+          <text class="card-name">{{item.name}}</text>
+          <view class="card-status">
+            <text class="status-badge {{item.statusInfo.badgeClass}}">{{item.statusInfo.text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-body">
+        <view class="remaining-info">
+          <text class="remaining-label">剩余</text>
+          <text class="remaining-days">{{item.remaining}}</text>
+          <text class="remaining-unit">天</text>
+        </view>
+        <text class="expiry-date">过期日期: {{item.expiryDate || '未开封'}}</text>
+      </view>
+
+      <view class="progress-bar">
+        <view class="progress-fill {{item.statusInfo.progressClass}}" style="width: {{item.statusInfo.progress}}%"></view>
+      </view>
+
+      <view class="card-actions" catchtap="stopPropagation">
+        <view wx:if="{{item.status === 'unopened'}}" class="action-btn open-btn" data-id="{{item._id}}" catchtap="onOpenContact">
+          开封
+        </view>
+        <view wx:elif="{{item.status === 'active' || item.status === 'expiring'}}" class="action-btn discard-btn" data-id="{{item._id}}" catchtap="onDiscardContact">
+          抛弃
+        </view>
+        <view class="action-btn detail-btn" data-id="{{item._id}}" catchtap="onCardTap">
+          详情
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn" bindtap="onAddContact">
+    <text class="add-icon">+</text>
+    <text class="add-text">添加美瞳</text>
+  </view>
+</view>
