@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="form-section">
+    <view class="section-title">眼部参数</view>
+    <view class="form-item">
+      <text class="form-label required">左眼度数</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="如 -3.25"
+        data-field="leftEyeDegree"
+        value="{{leftEyeDegree}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">度</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label required">右眼度数</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="如 -3.50"
+        data-field="rightEyeDegree"
+        value="{{rightEyeDegree}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">度</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">基弧 (BC)</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="如 8.6"
+        data-field="baseCurve"
+        value="{{baseCurve}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">mm</text>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="tips-title">💡 小提示</view>
+    <view class="tips-content">
+      <text>• 度数请输入近视度数，如 -3.25 表示 325 度近视</text>
+      <text>• 基弧是角膜曲率半径，不知道可以不填</text>
+      <text>• 这些参数会自动填充到新添加的美瞳中</text>
+    </view>
+  </view>
+
+  <view class="submit-btn {{loading ? 'disabled' : ''}}" bindtap="onSave">
+    {{loading ? '保存中...' : '保存'}}
+  </view>
+</view>

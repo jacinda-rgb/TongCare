@@ -1,0 +1,162 @@
+<view class="container">
+  <view wx:if="{{showGuide}}" class="guide-modal">
+    <view class="guide-content">
+      <view class="guide-header">
+        <text class="guide-title">喵~ 第一次见面</text>
+        <text class="guide-desc">告诉我你的眼睛参数吧，以后我就帮你记住了！</text>
+      </view>
+
+      <view wx:if="{{guideStep === 1}}" class="guide-form">
+        <view class="form-item">
+          <text class="form-label required">左眼度数</text>
+          <input 
+            class="form-input" 
+            type="digit" 
+            placeholder="如 -3.25"
+            data-field="leftEyeDegree"
+            value="{{leftEyeDegree}}"
+            bindinput="onGuideInput"
+          />
+          <text class="form-unit">度</text>
+        </view>
+        <view class="form-item">
+          <text class="form-label required">右眼度数</text>
+          <input 
+            class="form-input" 
+            type="digit" 
+            placeholder="如 -3.50"
+            data-field="rightEyeDegree"
+            value="{{rightEyeDegree}}"
+            bindinput="onGuideInput"
+          />
+          <text class="form-unit">度</text>
+        </view>
+        <view class="form-tip">请输入近视度数，如 -3.25 表示 325 度近视</view>
+      </view>
+
+      <view wx:else class="guide-form">
+        <view class="form-item">
+          <text class="form-label">基弧 (BC)</text>
+          <input 
+            class="form-input" 
+            type="digit" 
+            placeholder="如 8.6"
+            data-field="baseCurve"
+            value="{{baseCurve}}"
+            bindinput="onGuideInput"
+          />
+          <text class="form-unit">mm</text>
+        </view>
+        <view class="form-tip">基弧是角膜曲率半径，不知道可以跳过</view>
+      </view>
+
+      <view class="guide-actions">
+        <view wx:if="{{guideStep === 1}}" class="guide-btn skip" bindtap="onGuideSkip">跳过</view>
+        <view wx:else class="guide-btn skip" bindtap="onGuideNext">跳过</view>
+        <view class="guide-btn primary" bindtap="onGuideNext">
+          {{guideStep === 1 ? '下一步' : '完成'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="form-label required">品牌/名称</text>
+      <input 
+        class="form-input full" 
+        placeholder="如 晶硕 私语棕"
+        data-field="name"
+        value="{{name}}"
+        bindinput="onInputChange"
+      />
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">时间参数</view>
+    <view class="form-item">
+      <text class="form-label required">抛弃周期</text>
+      <picker 
+        mode="selector" 
+        range="{{cycleOptions}}" 
+        value="{{cycleIndex}}"
+        bindchange="onCycleChange"
+      >
+        <view class="form-picker">
+          <text>{{cycleOptions[cycleIndex]}}</text>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">立即开封</text>
+      <switch checked="{{isOpenNow}}" bindchange="onOpenNowChange" color="#333" />
+    </view>
+
+    <view wx:if="{{isOpenNow}}" class="form-item">
+      <text class="form-label">开封日期</text>
+      <picker mode="date" value="{{openDate}}" bindchange="onOpenDateChange">
+        <view class="form-picker">
+          <text>{{openDate}}</text>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-section">
+    <view class="section-title">产品参数</view>
+    <view class="form-item">
+      <text class="form-label">左眼度数</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="{{hasProfile ? leftEyeDegree : '未设置'}}"
+        data-field="leftEyeDegree"
+        value="{{leftEyeDegree}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">度</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">右眼度数</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="{{hasProfile ? rightEyeDegree : '未设置'}}"
+        data-field="rightEyeDegree"
+        value="{{rightEyeDegree}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">度</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">基弧 (BC)</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="{{baseCurve || '可选'}}"
+        data-field="baseCurve"
+        value="{{baseCurve}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">mm</text>
+    </view>
+    <view class="form-item">
+      <text class="form-label">直径 (DIA)</text>
+      <input 
+        class="form-input" 
+        type="digit" 
+        placeholder="可选"
+        data-field="diameter"
+        value="{{diameter}}"
+        bindinput="onInputChange"
+      />
+      <text class="form-unit">mm</text>
+    </view>
+  </view>
+
+  <view class="submit-btn" bindtap="onSubmit">保存</view>
+</view>

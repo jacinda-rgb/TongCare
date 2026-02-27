@@ -1,0 +1,80 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <text>加载中...</text>
+  </view>
+
+  <view wx:elif="{{contact}}" class="detail-content">
+    <view class="header-section">
+      <view class="contact-image">
+        <image wx:if="{{contact.image}}" src="{{contact.image}}" mode="aspectFill" />
+        <view wx:else class="image-placeholder">👁️</view>
+      </view>
+      <view class="header-info">
+        <text class="contact-name">{{contact.name}}</text>
+        <view class="status-row">
+          <text class="status-badge {{contact.statusInfo.badgeClass}}">{{contact.statusInfo.text}}</text>
+          <text class="cycle-tag">{{cycleText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="countdown-section">
+      <view class="countdown-box">
+        <text class="countdown-label">剩余天数</text>
+        <text class="countdown-number">{{contact.remaining}}</text>
+        <text class="countdown-unit">天</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill {{contact.statusInfo.progressClass}}" style="width: {{contact.statusInfo.progress}}%"></view>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">时间信息</view>
+      <view class="info-item">
+        <text class="info-label">开封日期</text>
+        <text class="info-value">{{contact.openDateText}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">过期日期</text>
+        <text class="info-value">{{contact.expiryDateText}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">抛弃周期</text>
+        <text class="info-value">{{cycleText}} ({{contact.cycleDays}}天)</text>
+      </view>
+    </view>
+
+    <view class="info-section">
+      <view class="section-title">产品参数</view>
+      <view class="info-item">
+        <text class="info-label">左眼度数</text>
+        <text class="info-value">{{contact.leftEyeDegree || '-'}} 度</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">右眼度数</text>
+        <text class="info-value">{{contact.rightEyeDegree || '-'}} 度</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">基弧 (BC)</text>
+        <text class="info-value">{{contact.baseCurve || '-'}} mm</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">直径 (DIA)</text>
+        <text class="info-value">{{contact.diameter || '-'}} mm</text>
+      </view>
+    </view>
+
+    <view class="action-section">
+      <view wx:if="{{contact.status === 'unopened'}}" class="action-btn primary" bindtap="onOpenContact">
+        标记为已开封
+      </view>
+      <view wx:elif="{{contact.status === 'active' || contact.status === 'expiring'}}" class="action-btn danger" bindtap="onDiscardContact">
+        标记为已抛弃
+      </view>
+      <view class="action-btn secondary" bindtap="onDeleteContact">
+        删除记录
+      </view>
+    </view>
+  </view>
+</view>
